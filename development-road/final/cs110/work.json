@@ -226,11 +226,11 @@
     },
     "evidence": {},
     "dailyDraft": {
-      "meeting": "CS110-2026-11-19",
-      "worked": "I finished the project planning step and created a new Unity project for Explorer Beacon. I saved the Outpost scene, ran an initial Play Mode check, and added a ground plane and a placeholder player. I adjusted the camera to frame the player and ground, saved the scene, and pushed my changes to GitHub.",
-      "next": "I will create a Scripts folder and add a C# movement script so I can test moving the player around the Outpost scene.",
+      "meeting": "CS110-2026-12-01",
+      "worked": "",
+      "next": "",
       "blocker": "",
-      "evidence": "https://github.com/anguyen0344/CS110_FINAL/tree/main/ExplorerBeacon"
+      "evidence": "commit: c374da2"
     },
     "requirements": [
       {
