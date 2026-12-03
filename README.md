@@ -15,3 +15,14 @@ Development environment check: Unity 6, C#, Visual Studio Code, Git and GitHub.
 2. Approach the Beacon and press E. Expected: “Find the missing power cell.”
 3. Approach the Power Cell and press E. Expected: the Power Cell disappears.
 4. Return to the Beacon and press E. Expected: “Beacon restored!”
+### Save and Restore Progress
+
+Explorer Beacon uses Unity `PlayerPrefs` to save two parts of the mission on the current device: whether the player collected the Power Cell and whether the player restored the Beacon.
+
+| Test in Unity Editor | Result |
+| --- | --- |
+| Pick up the Power Cell, stop Play Mode, then play again. | The Power Cell stays hidden. “Beacon restored!” does not appear yet. |
+| Return to the Beacon, press E, stop Play Mode, then play again. | “Beacon restored!” appears when the scene starts. |
+| Outside Play Mode, select `PowerCell` and choose **Reset Power Cell Save** from the **Power Cell Pickup** component menu. Then play again. | The Power Cell appears again, and the restored message is hidden. |
+
+These checks were performed in the Unity Editor. Closing and reopening a standalone build still needs to be tested.

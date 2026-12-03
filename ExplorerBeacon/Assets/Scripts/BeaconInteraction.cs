@@ -11,7 +11,15 @@ public class BeaconInteraction : MonoBehaviour
     void Start()
     {
         if (clueText != null)
-        { clueText.enabled = false;
+        {
+            bool restored = PlayerPrefs.GetInt("Outpost.BeaconRestored", 0) == 1;
+
+            if (restored)
+            {
+                clueText.text = "Beacon restored!";
+            }
+
+            clueText.enabled = restored;
         }
     }
    
@@ -25,7 +33,11 @@ public class BeaconInteraction : MonoBehaviour
             if ( clueText != null)
             {
             if (powerCell != null && powerCell.IsCollected)
-                { clueText.text = "Beacon restored!";
+                {
+                    PlayerPrefs.SetInt("Outpost.BeaconRestored", 1);
+                    PlayerPrefs.Save();
+                    
+                    clueText.text = "Beacon restored!";
                 }
                 else
                 {
