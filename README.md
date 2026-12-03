@@ -25,4 +25,4 @@ Explorer Beacon uses Unity `PlayerPrefs` to save two parts of the mission on the
 | Return to the Beacon, press E, stop Play Mode, then play again. | “Beacon restored!” appears when the scene starts. |
 | Outside Play Mode, select `PowerCell` and choose **Reset Power Cell Save** from the **Power Cell Pickup** component menu. Then play again. | The Power Cell appears again, and the restored message is hidden. |
 
-These checks were performed in the Unity Editor. Closing and reopening a standalone build still needs to be tested.
+These checks were performed in the Unity Editor. Verified in the standalone Windows build: the Power Cell stayed collected after restarting, and “Beacon restored!” appeared on startup after completing the mission.
