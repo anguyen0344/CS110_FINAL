@@ -230,7 +230,7 @@
       "worked": "I completed the Outpost mission loop so the player can collect the Power Cell and return to restore the Beacon. I tested save and restore by closing and reopening the standalone Windows build, then documented the results in the README. I also built the Explorer Beacon product page with an interactive pickup demo",
       "next": "I’ll have someone play the Windows build without my help, note where they get stuck, and use their feedback to revise and retest the mission.",
       "blocker": "",
-      "evidence": ""
+      "evidence": "https://github.com/anguyen0344/CS110_FINAL/commit/96664414a1171040cebdd9b3655820a611e50397"
     },
     "requirements": [
       {
@@ -306,8 +306,8 @@
         "title": "Build the first playable Unity prototype",
         "owner": "An Nguyen",
         "due": "2026-11-19T15:05",
-        "done": false,
-        "result": "",
+        "done": true,
+        "result": "The Windows build opens the Outpost scene. The player can move, collect the Power Cell, and return to restore the Beacon.",
         "description": "A new Unity project opens and runs. The player can find a clue, enter the puzzle sequence, retry after a wrong answer, and activate the beacon after a correct answer.",
         "nodeId": "",
         "dependsOn": []
@@ -317,8 +317,8 @@
         "title": "Separate and document the game systems",
         "owner": "An Nguyen",
         "due": "2026-11-27T15:05",
-        "done": false,
-        "result": "",
+        "done": true,
+        "result": "The README explains what PlayerMovement, PowerCellPickup, and BeaconInteraction each do and includes steps to test the mission.",
         "description": "A diagram shows what each module does and how data moves between them. I can explain the code and change a puzzle rule without rewriting unrelated systems.",
         "nodeId": "",
         "dependsOn": []
@@ -328,8 +328,8 @@
         "title": "Save and restore progress safely",
         "owner": "An Nguyen",
         "due": "2026-12-01T15:05",
-        "done": false,
-        "result": "",
+        "done": true,
+        "result": "After restarting the Windows build, the Power Cell stayed collected. After completing the mission and restarting again, “Beacon restored!” appeared on startup.",
         "description": "Progress is restored after closing and reopening the game. Invalid save data is rejected with clear feedback and no crash. I document relevant data risks and how I tested them.",
         "nodeId": "",
         "dependsOn": []
@@ -351,7 +351,7 @@
         "owner": "An Nguyen",
         "due": "2026-12-09T15:05",
         "done": false,
-        "result": "",
+        "result": "The Windows build is ready for an external playtest. I still need to collect feedback, revise, and retest.",
         "description": "At least three consenting players try the game. I document their feedback, the changes I made, and the retest results.",
         "nodeId": "",
         "dependsOn": []
@@ -373,7 +373,7 @@
         "owner": "An Nguyen",
         "due": "2026-12-16T15:05",
         "done": false,
-        "result": "",
+        "result": "The Explorer Beacon product page is live on GitHub Pages and includes an interactive Power Cell demo. [https://anguyen0344.github.io/CS110_FINAL/]",
         "description": "The product page works on desktop and mobile and includes real screenshots, credits, and a working download link. The repository includes a run guide and an evidence map for all 11 requirements.",
         "nodeId": "",
         "dependsOn": []
@@ -490,6 +490,162 @@
             "due": "2026-12-16T15:05",
             "done": false,
             "result": ""
+          }
+        ]
+      },
+      {
+        "date": "2026-12-03",
+        "revision": 1,
+        "worked": "I completed the Outpost mission loop so the player can collect the Power Cell and return to restore the Beacon. I tested save and restore by closing and reopening the standalone Windows build, then documented the results in the README. I also built the Explorer Beacon product page with an interactive pickup demo",
+        "next": "I’ll have someone play the Windows build without my help, note where they get stuck, and use their feedback to revise and retest the mission.",
+        "blocker": "",
+        "evidence": "https://github.com/anguyen0344/CS110_FINAL/commit/96664414a1171040cebdd9b3655820a611e50397",
+        "tasks": [
+          {
+            "title": "Build the first playable Unity prototype",
+            "due": "2026-11-19T15:05",
+            "done": false,
+            "result": ""
+          },
+          {
+            "title": "Separate and document the game systems",
+            "due": "2026-11-27T15:05",
+            "done": false,
+            "result": ""
+          },
+          {
+            "title": "Save and restore progress safely",
+            "due": "2026-12-01T15:05",
+            "done": false,
+            "result": ""
+          },
+          {
+            "title": "Run automated tests and improve performance",
+            "due": "2026-12-04T15:05",
+            "done": false,
+            "result": ""
+          },
+          {
+            "title": "Playtest, revise, and retest",
+            "due": "2026-12-09T15:05",
+            "done": false,
+            "result": ""
+          },
+          {
+            "title": "Build and publish the game",
+            "due": "2026-12-14T15:05",
+            "done": false,
+            "result": ""
+          },
+          {
+            "title": "Publish the product page and finish the evidence",
+            "due": "2026-12-16T15:05",
+            "done": false,
+            "result": ""
+          }
+        ]
+      },
+      {
+        "date": "2026-12-03",
+        "revision": 2,
+        "worked": "I completed the Outpost mission loop so the player can collect the Power Cell and return to restore the Beacon. I tested save and restore by closing and reopening the standalone Windows build, then documented the results in the README. I also built the Explorer Beacon product page with an interactive pickup demo",
+        "next": "I’ll have someone play the Windows build without my help, note where they get stuck, and use their feedback to revise and retest the mission.",
+        "blocker": "",
+        "evidence": "https://github.com/anguyen0344/CS110_FINAL/commit/96664414a1171040cebdd9b3655820a611e50397",
+        "tasks": [
+          {
+            "title": "Build the first playable Unity prototype",
+            "due": "2026-11-19T15:05",
+            "done": true,
+            "result": "The Windows build opens the Outpost scene. The player can move, collect the Power Cell, and return to restore the Beacon."
+          },
+          {
+            "title": "Separate and document the game systems",
+            "due": "2026-11-27T15:05",
+            "done": true,
+            "result": "The README explains what PlayerMovement, PowerCellPickup, and BeaconInteraction each do and includes steps to test the mission."
+          },
+          {
+            "title": "Save and restore progress safely",
+            "due": "2026-12-01T15:05",
+            "done": true,
+            "result": "After restarting the Windows build, the Power Cell stayed collected. After completing the mission and restarting again, “Beacon restored!” appeared on startup."
+          },
+          {
+            "title": "Run automated tests and improve performance",
+            "due": "2026-12-04T15:05",
+            "done": true,
+            "result": "The Windows build is ready for an external playtest. I still need to collect feedback, revise, and retest."
+          },
+          {
+            "title": "Playtest, revise, and retest",
+            "due": "2026-12-09T15:05",
+            "done": false,
+            "result": ""
+          },
+          {
+            "title": "Build and publish the game",
+            "due": "2026-12-14T15:05",
+            "done": false,
+            "result": ""
+          },
+          {
+            "title": "Publish the product page and finish the evidence",
+            "due": "2026-12-16T15:05",
+            "done": false,
+            "result": ""
+          }
+        ]
+      },
+      {
+        "date": "2026-12-03",
+        "revision": 3,
+        "worked": "I completed the Outpost mission loop so the player can collect the Power Cell and return to restore the Beacon. I tested save and restore by closing and reopening the standalone Windows build, then documented the results in the README. I also built the Explorer Beacon product page with an interactive pickup demo",
+        "next": "I’ll have someone play the Windows build without my help, note where they get stuck, and use their feedback to revise and retest the mission.",
+        "blocker": "",
+        "evidence": "https://github.com/anguyen0344/CS110_FINAL/commit/96664414a1171040cebdd9b3655820a611e50397",
+        "tasks": [
+          {
+            "title": "Build the first playable Unity prototype",
+            "due": "2026-11-19T15:05",
+            "done": true,
+            "result": "The Windows build opens the Outpost scene. The player can move, collect the Power Cell, and return to restore the Beacon."
+          },
+          {
+            "title": "Separate and document the game systems",
+            "due": "2026-11-27T15:05",
+            "done": true,
+            "result": "The README explains what PlayerMovement, PowerCellPickup, and BeaconInteraction each do and includes steps to test the mission."
+          },
+          {
+            "title": "Save and restore progress safely",
+            "due": "2026-12-01T15:05",
+            "done": true,
+            "result": "After restarting the Windows build, the Power Cell stayed collected. After completing the mission and restarting again, “Beacon restored!” appeared on startup."
+          },
+          {
+            "title": "Run automated tests and improve performance",
+            "due": "2026-12-04T15:05",
+            "done": false,
+            "result": ""
+          },
+          {
+            "title": "Playtest, revise, and retest",
+            "due": "2026-12-09T15:05",
+            "done": false,
+            "result": "The Windows build is ready for an external playtest. I still need to collect feedback, revise, and retest."
+          },
+          {
+            "title": "Build and publish the game",
+            "due": "2026-12-14T15:05",
+            "done": false,
+            "result": ""
+          },
+          {
+            "title": "Publish the product page and finish the evidence",
+            "due": "2026-12-16T15:05",
+            "done": false,
+            "result": "The Explorer Beacon product page is live on GitHub Pages and includes an interactive Power Cell demo. [https://anguyen0344.github.io/CS110_FINAL/]"
           }
         ]
       }
@@ -612,8 +768,8 @@
         "title": "Build the first playable Unity prototype",
         "owner": "An Nguyen",
         "due": "2026-11-19T15:05",
-        "done": false,
-        "result": "",
+        "done": true,
+        "result": "The Windows build opens the Outpost scene. The player can move, collect the Power Cell, and return to restore the Beacon.",
         "description": "A new Unity project opens and runs. The player can find a clue, enter the puzzle sequence, retry after a wrong answer, and activate the beacon after a correct answer.",
         "nodeId": "",
         "dependsOn": []
@@ -623,8 +779,8 @@
         "title": "Separate and document the game systems",
         "owner": "An Nguyen",
         "due": "2026-11-27T15:05",
-        "done": false,
-        "result": "",
+        "done": true,
+        "result": "The README explains what PlayerMovement, PowerCellPickup, and BeaconInteraction each do and includes steps to test the mission.",
         "description": "A diagram shows what each module does and how data moves between them. I can explain the code and change a puzzle rule without rewriting unrelated systems.",
         "nodeId": "",
         "dependsOn": []
@@ -634,8 +790,8 @@
         "title": "Save and restore progress safely",
         "owner": "An Nguyen",
         "due": "2026-12-01T15:05",
-        "done": false,
-        "result": "",
+        "done": true,
+        "result": "After restarting the Windows build, the Power Cell stayed collected. After completing the mission and restarting again, “Beacon restored!” appeared on startup.",
         "description": "Progress is restored after closing and reopening the game. Invalid save data is rejected with clear feedback and no crash. I document relevant data risks and how I tested them.",
         "nodeId": "",
         "dependsOn": []
@@ -657,7 +813,7 @@
         "owner": "An Nguyen",
         "due": "2026-12-09T15:05",
         "done": false,
-        "result": "",
+        "result": "The Windows build is ready for an external playtest. I still need to collect feedback, revise, and retest.",
         "description": "At least three consenting players try the game. I document their feedback, the changes I made, and the retest results.",
         "nodeId": "",
         "dependsOn": []
@@ -679,7 +835,7 @@
         "owner": "An Nguyen",
         "due": "2026-12-16T15:05",
         "done": false,
-        "result": "",
+        "result": "The Explorer Beacon product page is live on GitHub Pages and includes an interactive Power Cell demo. [https://anguyen0344.github.io/CS110_FINAL/]",
         "description": "The product page works on desktop and mobile and includes real screenshots, credits, and a working download link. The repository includes a run guide and an evidence map for all 11 requirements.",
         "nodeId": "",
         "dependsOn": []
