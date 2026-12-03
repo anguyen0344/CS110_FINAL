@@ -869,6 +869,7 @@ MonoBehaviour:
   player: {fileID: 1340633215}
   interactionDistance: 2
   clueText: {fileID: 938482199}
+  powerCell: {fileID: 502231782}
 --- !u!1 &938482197
 GameObject:
   m_ObjectHideFlags: 0

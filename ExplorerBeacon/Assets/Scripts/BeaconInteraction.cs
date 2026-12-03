@@ -7,6 +7,7 @@ public class BeaconInteraction : MonoBehaviour
     public Transform player;
     public float interactionDistance = 2f;
     public TMP_Text clueText;
+    public PowerCellPickup powerCell;
     void Start()
     {
         if (clueText != null)
@@ -23,6 +24,14 @@ public class BeaconInteraction : MonoBehaviour
         {
             if ( clueText != null)
             {
+            if (powerCell != null && powerCell.IsCollected)
+                { clueText.text = "Beacon restored!";
+                }
+                else
+                {
+                    clueText.text = "Find the missing power cell.";
+                }
+               
                 clueText.enabled = true;
             }
         }
