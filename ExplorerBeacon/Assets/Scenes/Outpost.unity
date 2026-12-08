@@ -715,7 +715,6 @@ GameObject:
   - component: {fileID: 502231780}
   - component: {fileID: 502231779}
   - component: {fileID: 502231778}
-  - component: {fileID: 502231782}
   m_Layer: 0
   m_Name: PowerCell
   m_TagString: Untagged
@@ -810,26 +809,12 @@ Transform:
   m_GameObject: {fileID: 502231777}
   serializedVersion: 2
   m_LocalRotation: {x: -0.032201752, y: 0.036739513, z: 0.026028957, w: 0.99846673}
-  m_LocalPosition: {x: 4, y: 0.2, z: 8}
+  m_LocalPosition: {x: 3.98, y: 0.65, z: 7.97}
   m_LocalScale: {x: 0.4, y: 0.4, z: 0.4}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: -3.797, y: 4.12, z: 2.85}
---- !u!114 &502231782
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 502231777}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: efae2a8c055689448b8d8df9fac90ba6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PowerCellPickup
-  player: {fileID: 1340633215}
-  pickupDistance: 1.5
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -1006,9 +991,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BeaconInteraction
   player: {fileID: 1340633215}
   interactionDistance: 2
+  pickupDistance: 1.5
   clueText: {fileID: 938482199}
-  powerCell: {fileID: 502231782}
   interactPrompt: {fileID: 91613737}
+  powerCell: {fileID: 502231777}
 --- !u!1 &938482197
 GameObject:
   m_ObjectHideFlags: 0

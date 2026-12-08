@@ -6,15 +6,16 @@ Development environment check: Unity 6, C#, Visual Studio Code, Git and GitHub.
 | Script | Responsibility |
 | --- | --- |
 | `PlayerMovement.cs` | Reads WASD and moves the player. |
-| `PowerCellPickup.cs` | Checks whether the player is close enough and presses E. Records the pickup before hiding the Power Cell. |
-| `BeaconInteraction.cs` | Checks whether the player is close enough and presses E. Reads the pickup state to show either the clue or “Beacon restored!” |
+| `BeaconInteraction.cs` | Controls the mission: shows the opening instructions and nearby prompts, reveals the Power Cell, handles pickup and Beacon restoration, and saves mission progress. |
 
 ### How to test the mission
 
-1. Open the `Outpost` scene and enter Play Mode.
-2. Approach the Beacon and press E. Expected: “Find the missing power cell.”
-3. Approach the Power Cell and press E. Expected: the Power Cell disappears.
-4. Return to the Beacon and press E. Expected: “Beacon restored!”
+1. Open the `Outpost` scene. Outside Play Mode, select `Beacon` and choose **Reset Outpost Mission Save** from the **Beacon Interaction** component menu.
+2. Enter Play Mode. The opening instructions should appear, and the Power Cell should be hidden.
+3. Move with WASD. The opening instructions should disappear. Approach the Beacon and look for **Press E to interact**.
+4. Press E near the Beacon. The clue should appear and the Power Cell should become visible.
+5. Approach the Power Cell and press E. The Power Cell should disappear, and the game should tell you to return to the Beacon.
+6. Return to the Beacon and press E. The game should display **Beacon restored!**
 ### Save and Restore Progress
 
 Explorer Beacon uses Unity `PlayerPrefs` to save two parts of the mission on the current device: whether the player collected the Power Cell and whether the player restored the Beacon.
@@ -23,7 +24,7 @@ Explorer Beacon uses Unity `PlayerPrefs` to save two parts of the mission on the
 | --- | --- |
 | Pick up the Power Cell, stop Play Mode, then play again. | The Power Cell stays hidden. “Beacon restored!” does not appear yet. |
 | Return to the Beacon, press E, stop Play Mode, then play again. | “Beacon restored!” appears when the scene starts. |
-| Outside Play Mode, select `PowerCell` and choose **Reset Power Cell Save** from the **Power Cell Pickup** component menu. Then play again. | The Power Cell appears again, and the restored message is hidden. |
+| Outside Play Mode, select `Beacon` and choose **Reset Outpost Mission Save** from the **Beacon Interaction** component menu. Then play again. | The Power Cell appears again, and the restored message is hidden. |
 
 These checks were performed in the Unity Editor. Verified in the standalone Windows build: the Power Cell stayed collected after restarting, and “Beacon restored!” appeared on startup after completing the mission.
 ### R13 – Playtest, Revise, and Retest

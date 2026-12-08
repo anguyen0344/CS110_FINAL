@@ -6,51 +6,136 @@ public class BeaconInteraction : MonoBehaviour
 {
     public Transform player;
     public float interactionDistance = 2f;
+    public float pickupDistance = 1.5f;
     public TMP_Text clueText;
-    public PowerCellPickup powerCell;
     public TMP_Text interactPrompt;
+    public GameObject powerCell;
+
+    private const string RevealedKey = "Outpost.PowerCellRevealed";
+    private const string CollectedKey = "Outpost.PowerCellCollected";
+    private const string RestoredKey = "Outpost.BeaconRestored";
+
+    private bool revealed;
+    private bool collected;
+    private bool restored;
+    private bool showingIntro;
+    private Vector3 introStartPosition;
+
+
+
     void Start()
     {
-        if (clueText != null)
+        restored = PlayerPrefs.GetInt(RestoredKey, 0) == 1;
+        collected = restored || PlayerPrefs.GetInt(CollectedKey, 0) == 1;
+        revealed = collected || PlayerPrefs.GetInt(RevealedKey, 0) == 1;
+
+        if (powerCell != null)
+            powerCell.SetActive(revealed && !collected);
+
+        if (interactPrompt != null)
+            interactPrompt.enabled = false;
+
+        if (restored)
+            ShowMessage("Beacon restored!");
+        else if (revealed)
+            ShowMessage(collected ? "Return to the Beacon." : "Find the missing power cell.");
+        else
         {
-            bool restored = PlayerPrefs.GetInt("Outpost.BeaconRestored", 0) == 1;
+            ShowMessage("Move with WASD. Approach the Beacon to start the mission.");
 
-            if (restored)
+            if (player != null)
             {
-                clueText.text = "Beacon restored!";
+                introStartPosition = player.position;
+                showingIntro = true;
             }
-
-            clueText.enabled = restored;
         }
     }
-   
+
+    public static bool IsInRange(float distance, float maxDistance)
+    {
+        return distance <= maxDistance;
+    }
+
     void Update()
     {
-        var keyboard = Keyboard.current;
-        if (player == null || keyboard == null) return;
-        float distance = Vector3.Distance(transform.position, player.position);
-        if (interactPrompt != null)
+        if (player == null || powerCell == null) return;
+        if (showingIntro)
         {
-            interactPrompt.enabled = distance <= interactionDistance;
-        }
-        if (distance <= interactionDistance && keyboard.eKey.wasPressedThisFrame)
-        {
-            if ( clueText != null)
+            Vector3 movement = player.position - introStartPosition;
+            movement.y = 0f;
+
+            if (movement.magnitude > 0.1f)
             {
-            if (powerCell != null && powerCell.IsCollected)
-                {
-                    PlayerPrefs.SetInt("Outpost.BeaconRestored", 1);
-                    PlayerPrefs.Save();
-                    
-                    clueText.text = "Beacon restored!";
-                }
-                else
-                {
-                    clueText.text = "Find the missing power cell.";
-                }
-               
-                clueText.enabled = true;
+                showingIntro = false;
+
+                if (clueText != null)
+                    clueText.enabled = false;
             }
         }
+
+        bool nearBeacon = IsInRange(
+            Vector3.Distance(transform.position, player.position), interactionDistance);
+        bool canPickUp = revealed && !collected && IsInRange(
+            Vector3.Distance(powerCell.transform.position, player.position), pickupDistance);
+
+        if (interactPrompt != null)
+        {
+            interactPrompt.text = canPickUp ? "Press E to pick up" : "Press E to interact";
+            interactPrompt.enabled = !restored && (nearBeacon || canPickUp);
+        }
+
+        var keyboard = Keyboard.current;
+        if (restored || keyboard == null || !keyboard.eKey.wasPressedThisFrame) return;
+
+        if (canPickUp)
+        {
+            collected = true;
+            powerCell.SetActive(false);
+            SaveFlag(CollectedKey);
+            ShowMessage("Return to the Beacon.");
+            return;
+        }
+
+        if (!nearBeacon) return;
+
+        if (collected)
+        {
+            restored = true;
+            SaveFlag(RestoredKey);
+            ShowMessage("Beacon restored!");
+        }
+        else
+        {
+            if (!revealed)
+            {
+                revealed = true;
+                powerCell.SetActive(true);
+                SaveFlag(RevealedKey);
+            }
+
+            ShowMessage("Find the missing power cell.");
+        }
+    }
+
+    private void ShowMessage(string message)
+    {
+        if (clueText == null) return;
+        clueText.text = message;
+        clueText.enabled = true;
+    }
+
+    private void SaveFlag(string key)
+    {
+        PlayerPrefs.SetInt(key, 1);
+        PlayerPrefs.Save();
+    }
+
+    [ContextMenu("Reset Outpost Mission Save")]
+    private void ResetMissionSave()
+    {
+        PlayerPrefs.DeleteKey(RevealedKey);
+        PlayerPrefs.DeleteKey(CollectedKey);
+        PlayerPrefs.DeleteKey(RestoredKey);
+        PlayerPrefs.Save();
     }
 }
