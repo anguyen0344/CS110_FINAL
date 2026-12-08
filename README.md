@@ -26,3 +26,10 @@ Explorer Beacon uses Unity `PlayerPrefs` to save two parts of the mission on the
 | Outside Play Mode, select `PowerCell` and choose **Reset Power Cell Save** from the **Power Cell Pickup** component menu. Then play again. | The Power Cell appears again, and the restored message is hidden. |
 
 These checks were performed in the Unity Editor. Verified in the standalone Windows build: the Power Cell stayed collected after restarting, and “Beacon restored!” appeared on startup after completing the mission.
+### R13 – Playtest, Revise, and Retest
+
+**First playtest:** A classmate reached the Beacon and asked what to do next. After I told them to press E, they read the clue, collected the Power Cell, and returned to the Beacon. They pressed E again and saw “Beacon restored!”
+
+**Change made:** Added a “Press E to interact” prompt that appears when the player approaches the Beacon.
+
+**Retest result:** The tester saw the prompt, pressed E without a verbal cue, and completed the mission.

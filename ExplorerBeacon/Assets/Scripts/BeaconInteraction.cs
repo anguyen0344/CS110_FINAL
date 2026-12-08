@@ -8,6 +8,7 @@ public class BeaconInteraction : MonoBehaviour
     public float interactionDistance = 2f;
     public TMP_Text clueText;
     public PowerCellPickup powerCell;
+    public TMP_Text interactPrompt;
     void Start()
     {
         if (clueText != null)
@@ -28,6 +29,10 @@ public class BeaconInteraction : MonoBehaviour
         var keyboard = Keyboard.current;
         if (player == null || keyboard == null) return;
         float distance = Vector3.Distance(transform.position, player.position);
+        if (interactPrompt != null)
+        {
+            interactPrompt.enabled = distance <= interactionDistance;
+        }
         if (distance <= interactionDistance && keyboard.eKey.wasPressedThisFrame)
         {
             if ( clueText != null)
