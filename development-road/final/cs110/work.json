@@ -351,7 +351,7 @@
         "owner": "An Nguyen",
         "due": "2026-12-09T15:05",
         "done": true,
-        "result": "The Windows build is ready for an external playtest. I still need to collect feedback, revise, and retest.",
+        "result": "In the first playtest, the tester needed a verbal cue to press E. After I added the on-screen prompt, the tester pressed E without help and completed the mission.",
         "description": "At least three consenting players try the game. I document their feedback, the changes I made, and the retest results.",
         "nodeId": "",
         "dependsOn": []
