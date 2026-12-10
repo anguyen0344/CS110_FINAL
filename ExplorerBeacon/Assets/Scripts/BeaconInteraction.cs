@@ -53,7 +53,7 @@ public class BeaconInteraction : MonoBehaviour
 
     public static bool IsInRange(float distance, float maxDistance)
     {
-        return distance <= maxDistance;
+        return MissionRange.IsInRange(distance, maxDistance);
     }
 
     void Update()

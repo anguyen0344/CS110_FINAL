@@ -34,3 +34,5 @@ These checks were performed in the Unity Editor. Verified in the standalone Wind
 **Change made:** Added a “Press E to interact” prompt that appears when the player approaches the Beacon.
 
 **Retest result:** The tester saw the prompt, pressed E without a verbal cue, and completed the mission.
+
+### R10: All 3 Unity Edit Mode tests passed for MissionRange.IsInRange, covering distances below, equal to, and above the interaction limit.
