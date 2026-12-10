@@ -215,7 +215,60 @@
           "to": "dc7779a1-22d3-4318-980a-fc2ff9bb46a8"
         }
       ],
-      "strokes": []
+      "strokes": [],
+      "tabs": [
+        {
+          "id": "68ca267e-4860-4935-9ca1-41f1f8e9e317",
+          "name": "Board 2",
+          "color": "#f2c66f",
+          "board": {
+            "nodes": [
+              {
+                "id": "8b1a5c3a-7888-4b30-be71-31a4f7b7b8c2",
+                "kind": "text",
+                "x": 273.0465320456541,
+                "y": 155.41319139596138,
+                "w": 400,
+                "h": 337.13784021071126,
+                "text": "Name this block",
+                "owner": "",
+                "due": "",
+                "description": ""
+              },
+              {
+                "id": "f6250b9e-cf6f-4d3e-b894-737004149a89",
+                "kind": "text",
+                "x": 223.00263388937663,
+                "y": 12.305201931518866,
+                "w": 398.59525899912217,
+                "h": 64.9692712906058,
+                "text": "R10 — Explorer Beacon: Interaction Range Tests",
+                "owner": "",
+                "due": "",
+                "description": ""
+              }
+            ],
+            "edges": [],
+            "strokes": [
+              {
+                "id": "1cf986a1-5415-4504-8ef9-f1829c615683",
+                "color": "#25535e",
+                "width": 3,
+                "points": [
+                  [
+                    248.46356453028977,
+                    103.61336698858648
+                  ],
+                  [
+                    250.2194907813872,
+                    103.61336698858648
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      ]
     },
     "huddle": {
       "stage": 2,
@@ -227,9 +280,9 @@
     "evidence": {},
     "dailyDraft": {
       "meeting": "CS110-2026-12-10",
-      "worked": "",
-      "next": "",
-      "blocker": "",
+      "worked": "I worked on R10 for Explorer Beacon. I moved the distance check into MissionRange.IsInRange() and updated BeaconInteraction to use it for both Beacon interaction and Power Cell pickup. I ran three Unity Edit Mode tests for distances below, equal to, and above the interaction limit. All three passed.",
+      "next": "Replay the full mission in Play Mode to verify the Beacon prompt, Power Cell reveal and pickup, and Beacon restoration.",
+      "blocker": "All 3 Edit Mode tests passed, with 0 failures. The tests confirmed that a player exactly at the distance limit can still interact.",
       "evidence": "https://github.com/anguyen0344/CS110_FINAL/commit/d10e2f2c74a4d8ed88060c8220c27d01941f2502"
     },
     "requirements": [
@@ -339,8 +392,8 @@
         "title": "Run automated tests and improve performance",
         "owner": "An Nguyen",
         "due": "2026-12-04T15:05",
-        "done": false,
-        "result": "",
+        "done": true,
+        "result": "All 3 Edit Mode tests passed, with 0 failures. The tests confirmed that a player exactly at the distance limit can still interact.",
         "description": "Automated tests cover normal, boundary, and failure cases and catch a known defect. Before-and-after measurements show the effect of fixing one performance bottleneck.",
         "nodeId": "",
         "dependsOn": []
@@ -700,6 +753,110 @@
             "result": "The Explorer Beacon product page is live on GitHub Pages and includes an interactive Power Cell demo. [https://anguyen0344.github.io/CS110_FINAL/]"
           }
         ]
+      },
+      {
+        "date": "2026-12-10",
+        "revision": 1,
+        "worked": "I worked on R10 for Explorer Beacon. I moved the distance check into MissionRange.IsInRange() and updated BeaconInteraction to use it for both Beacon interaction and Power Cell pickup. I ran three Unity Edit Mode tests for distances below, equal to, and above the interaction limit. All three passed.",
+        "next": "Replay the full mission in Play Mode to verify the Beacon prompt, Power Cell reveal and pickup, and Beacon restoration.",
+        "blocker": "All 3 Edit Mode tests passed, with 0 failures. The tests confirmed that a player exactly at the distance limit can still interact.",
+        "evidence": "https://github.com/anguyen0344/CS110_FINAL/commit/d10e2f2c74a4d8ed88060c8220c27d01941f2502",
+        "tasks": [
+          {
+            "title": "Build the first playable Unity prototype",
+            "due": "2026-11-19T15:05",
+            "done": true,
+            "result": "The Windows build opens the Outpost scene. The player can move, collect the Power Cell, and return to restore the Beacon."
+          },
+          {
+            "title": "Separate and document the game systems",
+            "due": "2026-11-27T15:05",
+            "done": true,
+            "result": "The README explains what PlayerMovement, PowerCellPickup, and BeaconInteraction each do and includes steps to test the mission."
+          },
+          {
+            "title": "Save and restore progress safely",
+            "due": "2026-12-01T15:05",
+            "done": true,
+            "result": "After restarting the Windows build, the Power Cell stayed collected. After completing the mission and restarting again, “Beacon restored!” appeared on startup."
+          },
+          {
+            "title": "Run automated tests and improve performance",
+            "due": "2026-12-04T15:05",
+            "done": false,
+            "result": ""
+          },
+          {
+            "title": "Playtest, revise, and retest",
+            "due": "2026-12-09T15:05",
+            "done": true,
+            "result": "In the first playtest, the tester needed a verbal cue to press E. After I added the on-screen prompt, the tester pressed E without help and completed the mission."
+          },
+          {
+            "title": "Build and publish the game",
+            "due": "2026-12-14T15:05",
+            "done": false,
+            "result": ""
+          },
+          {
+            "title": "Publish the product page and finish the evidence",
+            "due": "2026-12-16T15:05",
+            "done": false,
+            "result": "The Explorer Beacon product page is live on GitHub Pages and includes an interactive Power Cell demo. [https://anguyen0344.github.io/CS110_FINAL/]"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-10",
+        "revision": 2,
+        "worked": "I worked on R10 for Explorer Beacon. I moved the distance check into MissionRange.IsInRange() and updated BeaconInteraction to use it for both Beacon interaction and Power Cell pickup. I ran three Unity Edit Mode tests for distances below, equal to, and above the interaction limit. All three passed.",
+        "next": "Replay the full mission in Play Mode to verify the Beacon prompt, Power Cell reveal and pickup, and Beacon restoration.",
+        "blocker": "All 3 Edit Mode tests passed, with 0 failures. The tests confirmed that a player exactly at the distance limit can still interact.",
+        "evidence": "https://github.com/anguyen0344/CS110_FINAL/commit/d10e2f2c74a4d8ed88060c8220c27d01941f2502",
+        "tasks": [
+          {
+            "title": "Build the first playable Unity prototype",
+            "due": "2026-11-19T15:05",
+            "done": true,
+            "result": "The Windows build opens the Outpost scene. The player can move, collect the Power Cell, and return to restore the Beacon."
+          },
+          {
+            "title": "Separate and document the game systems",
+            "due": "2026-11-27T15:05",
+            "done": true,
+            "result": "The README explains what PlayerMovement, PowerCellPickup, and BeaconInteraction each do and includes steps to test the mission."
+          },
+          {
+            "title": "Save and restore progress safely",
+            "due": "2026-12-01T15:05",
+            "done": true,
+            "result": "After restarting the Windows build, the Power Cell stayed collected. After completing the mission and restarting again, “Beacon restored!” appeared on startup."
+          },
+          {
+            "title": "Run automated tests and improve performance",
+            "due": "2026-12-04T15:05",
+            "done": true,
+            "result": "All 3 Edit Mode tests passed, with 0 failures. The tests confirmed that a player exactly at the distance limit can still interact."
+          },
+          {
+            "title": "Playtest, revise, and retest",
+            "due": "2026-12-09T15:05",
+            "done": true,
+            "result": "In the first playtest, the tester needed a verbal cue to press E. After I added the on-screen prompt, the tester pressed E without help and completed the mission."
+          },
+          {
+            "title": "Build and publish the game",
+            "due": "2026-12-14T15:05",
+            "done": false,
+            "result": ""
+          },
+          {
+            "title": "Publish the product page and finish the evidence",
+            "due": "2026-12-16T15:05",
+            "done": false,
+            "result": "The Explorer Beacon product page is live on GitHub Pages and includes an interactive Power Cell demo. [https://anguyen0344.github.io/CS110_FINAL/]"
+          }
+        ]
       }
     ]
   },
@@ -853,8 +1010,8 @@
         "title": "Run automated tests and improve performance",
         "owner": "An Nguyen",
         "due": "2026-12-04T15:05",
-        "done": false,
-        "result": "",
+        "done": true,
+        "result": "All 3 Edit Mode tests passed, with 0 failures. The tests confirmed that a player exactly at the distance limit can still interact.",
         "description": "Automated tests cover normal, boundary, and failure cases and catch a known defect. Before-and-after measurements show the effect of fixing one performance bottleneck.",
         "nodeId": "",
         "dependsOn": []
