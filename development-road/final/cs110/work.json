@@ -226,11 +226,11 @@
     },
     "evidence": {},
     "dailyDraft": {
-      "meeting": "CS110-2026-12-08",
-      "worked": "I playtested Explorer Beacon with a classmate. After I added the on-screen interaction prompt, the tester pressed E without my help and completed the mission. I also moved the mission logic into the Beacon controller, made the Power Cell appear only after the player interacts with the Beacon, and added opening instructions that disappear when the player moves.",
-      "next": "I’ll finish setting up the Unity EditMode tests and run three checks for the Beacon interaction range: inside, exactly at the boundary, and outside.",
+      "meeting": "CS110-2026-12-10",
+      "worked": "",
+      "next": "",
       "blocker": "",
-      "evidence": "https://github.com/anguyen0344/CS110_FINAL/commit/95d0a94cd7ca4481d3692264aea8a41eb0294673"
+      "evidence": "https://github.com/anguyen0344/CS110_FINAL/commit/d10e2f2c74a4d8ed88060c8220c27d01941f2502"
     },
     "requirements": [
       {
