@@ -328,9 +328,9 @@
     "evidence": {},
     "dailyDraft": {
       "meeting": "CS110-2026-12-10",
-      "worked": "I worked on R10 for Explorer Beacon. I moved the distance check into MissionRange.IsInRange() and updated BeaconInteraction to use it for both Beacon interaction and Power Cell pickup. I ran three Unity Edit Mode tests for distances below, equal to, and above the interaction limit. All three passed.",
-      "next": "Replay the full mission in Play Mode to verify the Beacon prompt, Power Cell reveal and pickup, and Beacon restoration.",
-      "blocker": "All 3 Edit Mode tests passed, with 0 failures. The tests confirmed that a player exactly at the distance limit can still interact.",
+      "worked": "I finished R10, R13, and R02 for Explorer Beacon. For R10, I showed that the boundary test caught a bug and that all three tests passed after I restored the correct code. For R13, I collected feedback from three playtesters, added a barrier to make the Power Cell harder to spot, and had Tester 3 try the updated mission. For R02, I verified that the Windows build restored saved progress and still let me finish the mission after I tested an invalid save value.",
+      "next": "Tomorrow I’ll work on R11: Secure Input and Data Handling",
+      "blocker": "",
       "evidence": "https://github.com/anguyen0344/CS110_FINAL/commit/d10e2f2c74a4d8ed88060c8220c27d01941f2502"
     },
     "requirements": [
