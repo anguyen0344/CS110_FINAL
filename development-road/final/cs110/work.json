@@ -315,6 +315,89 @@
               }
             ]
           }
+        },
+        {
+          "id": "6146e583-5c5b-4b77-9a11-5d8284b9aa68",
+          "name": "Board 3",
+          "color": "#8fb8f1",
+          "board": {
+            "nodes": [
+              {
+                "id": "ba21cf36-7f59-4ad1-83f6-0b82f59aca1a",
+                "kind": "text",
+                "x": 74.52339688041604,
+                "y": 83.47324523396884,
+                "w": 150,
+                "h": 70,
+                "text": "Task:R10/R13/R02",
+                "owner": "",
+                "due": "",
+                "description": ""
+              },
+              {
+                "id": "d944ce1e-ccf5-486e-85d3-5f3ffdf83c34",
+                "kind": "text",
+                "x": 425.47660311958407,
+                "y": 94.73840987868289,
+                "w": 150,
+                "h": 70,
+                "text": "Test: 3 Tests Passed",
+                "owner": "",
+                "due": "",
+                "description": ""
+              },
+              {
+                "id": "00c806c7-2ecc-4656-b5fd-690e2426f073",
+                "kind": "text",
+                "x": 115.25129982668977,
+                "y": 267.1820840554593,
+                "w": 150,
+                "h": 70,
+                "text": "Change: Power Cell Barrier",
+                "owner": "",
+                "due": "",
+                "description": ""
+              },
+              {
+                "id": "cc378228-5344-4bc1-ba3b-0b0826b5158b",
+                "kind": "text",
+                "x": 493.06759098786824,
+                "y": 244.65175476603122,
+                "w": 150,
+                "h": 70,
+                "text": "Retest: Tester Completed Mission",
+                "owner": "",
+                "due": "",
+                "description": ""
+              },
+              {
+                "id": "a660d89a-61b6-4c45-9fb1-bfeac245de47",
+                "kind": "text",
+                "x": 791.1611785095322,
+                "y": 161.46284662045065,
+                "w": 150,
+                "h": 70,
+                "text": "Result: Save Recovery Passed",
+                "owner": "",
+                "due": "",
+                "description": ""
+              },
+              {
+                "id": "7633b541-2875-47ec-8198-d8c378b0fa1c",
+                "kind": "text",
+                "x": 806.7590987868284,
+                "y": 360.76960571923746,
+                "w": 150,
+                "h": 70,
+                "text": "Next: R11 Data Validation",
+                "owner": "",
+                "due": "",
+                "description": ""
+              }
+            ],
+            "edges": [],
+            "strokes": []
+          }
         }
       ]
     },
@@ -331,7 +414,7 @@
       "worked": "I finished R10, R13, and R02 for Explorer Beacon. For R10, I showed that the boundary test caught a bug and that all three tests passed after I restored the correct code. For R13, I collected feedback from three playtesters, added a barrier to make the Power Cell harder to spot, and had Tester 3 try the updated mission. For R02, I verified that the Windows build restored saved progress and still let me finish the mission after I tested an invalid save value.",
       "next": "Tomorrow I’ll work on R11: Secure Input and Data Handling",
       "blocker": "",
-      "evidence": "https://github.com/anguyen0344/CS110_FINAL/commit/d10e2f2c74a4d8ed88060c8220c27d01941f2502"
+      "evidence": "https://github.com/anguyen0344/CS110_FINAL/commit/951c3181837a81f8b2efef55576c9e5258e8ebef"
     },
     "requirements": [
       {
@@ -861,6 +944,58 @@
         "next": "Replay the full mission in Play Mode to verify the Beacon prompt, Power Cell reveal and pickup, and Beacon restoration.",
         "blocker": "All 3 Edit Mode tests passed, with 0 failures. The tests confirmed that a player exactly at the distance limit can still interact.",
         "evidence": "https://github.com/anguyen0344/CS110_FINAL/commit/d10e2f2c74a4d8ed88060c8220c27d01941f2502",
+        "tasks": [
+          {
+            "title": "Build the first playable Unity prototype",
+            "due": "2026-11-19T15:05",
+            "done": true,
+            "result": "The Windows build opens the Outpost scene. The player can move, collect the Power Cell, and return to restore the Beacon."
+          },
+          {
+            "title": "Separate and document the game systems",
+            "due": "2026-11-27T15:05",
+            "done": true,
+            "result": "The README explains what PlayerMovement, PowerCellPickup, and BeaconInteraction each do and includes steps to test the mission."
+          },
+          {
+            "title": "Save and restore progress safely",
+            "due": "2026-12-01T15:05",
+            "done": true,
+            "result": "After restarting the Windows build, the Power Cell stayed collected. After completing the mission and restarting again, “Beacon restored!” appeared on startup."
+          },
+          {
+            "title": "Run automated tests and improve performance",
+            "due": "2026-12-04T15:05",
+            "done": true,
+            "result": "All 3 Edit Mode tests passed, with 0 failures. The tests confirmed that a player exactly at the distance limit can still interact."
+          },
+          {
+            "title": "Playtest, revise, and retest",
+            "due": "2026-12-09T15:05",
+            "done": true,
+            "result": "In the first playtest, the tester needed a verbal cue to press E. After I added the on-screen prompt, the tester pressed E without help and completed the mission."
+          },
+          {
+            "title": "Build and publish the game",
+            "due": "2026-12-14T15:05",
+            "done": false,
+            "result": ""
+          },
+          {
+            "title": "Publish the product page and finish the evidence",
+            "due": "2026-12-16T15:05",
+            "done": false,
+            "result": "The Explorer Beacon product page is live on GitHub Pages and includes an interactive Power Cell demo. [https://anguyen0344.github.io/CS110_FINAL/]"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-10",
+        "revision": 3,
+        "worked": "I finished R10, R13, and R02 for Explorer Beacon. For R10, I showed that the boundary test caught a bug and that all three tests passed after I restored the correct code. For R13, I collected feedback from three playtesters, added a barrier to make the Power Cell harder to spot, and had Tester 3 try the updated mission. For R02, I verified that the Windows build restored saved progress and still let me finish the mission after I tested an invalid save value.",
+        "next": "Tomorrow I’ll work on R11: Secure Input and Data Handling",
+        "blocker": "",
+        "evidence": "https://github.com/anguyen0344/CS110_FINAL/commit/951c3181837a81f8b2efef55576c9e5258e8ebef",
         "tasks": [
           {
             "title": "Build the first playable Unity prototype",
