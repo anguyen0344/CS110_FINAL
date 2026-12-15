@@ -410,11 +410,11 @@
     },
     "evidence": {},
     "dailyDraft": {
-      "meeting": "CS110-2026-12-10",
-      "worked": "I finished R10, R13, and R02 for Explorer Beacon. For R10, I showed that the boundary test caught a bug and that all three tests passed after I restored the correct code. For R13, I collected feedback from three playtesters, added a barrier to make the Power Cell harder to spot, and had Tester 3 try the updated mission. For R02, I verified that the Windows build restored saved progress and still let me finish the mission after I tested an invalid save value.",
-      "next": "Tomorrow I’ll work on R11: Secure Input and Data Handling",
+      "meeting": "CS110-2026-12-15",
+      "worked": "Today I finished R11 by documenting how ExplorerBeacon handles missing and invalid save values and what data it stores. For R12, I profiled the Windows build at 1080p and 720p. In my test, the median frame time dropped from 11.134 ms to 4.865 ms at 720p, so I set the game to open at 720p by default and verified that the new build launched correctly",
+      "next": "",
       "blocker": "",
-      "evidence": "https://github.com/anguyen0344/CS110_FINAL/commit/951c3181837a81f8b2efef55576c9e5258e8ebef"
+      "evidence": ""
     },
     "requirements": [
       {
