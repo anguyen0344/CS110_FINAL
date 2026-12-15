@@ -50,3 +50,11 @@ In this test, 720p performed better at the cost of lower image resolution.
 
 - [1080p capture](r12-1080p.png)
 - [720p capture](r12-720p.png)
+## Final build verification
+
+I set the default Windows build to 1280×720 in windowed mode.
+I rebuilt the game and confirmed that double-clicking the executable
+opened it at 1280×720 without command-line arguments.
+
+[720p launch verification](r12-default-720p-launch.png)
+I also completed the Beacon mission in the new build
