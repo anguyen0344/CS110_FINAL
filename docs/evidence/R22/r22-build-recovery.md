@@ -25,3 +25,4 @@ If a new release fails, download the previous working Windows ZIP from [GitHub R
 
 - [EditMode test results](./r22-editmode-tests.png)
 - [Windows build running](./r22-windows-build.png)
+- [Successful Windows x64 rebuild from v0.1.1 source](./r22-rebuild-success.png)
