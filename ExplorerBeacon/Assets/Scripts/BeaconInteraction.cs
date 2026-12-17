@@ -36,7 +36,7 @@ public class BeaconInteraction : MonoBehaviour
             interactPrompt.enabled = false;
 
         if (restored)
-            ShowMessage("Beacon restored!");
+            ShowMessage("Beacon restored!\nPress R to restart");
         else if (revealed)
             ShowMessage(collected ? "Return to the Beacon." : "Find the missing power cell.");
         else
@@ -85,6 +85,13 @@ public class BeaconInteraction : MonoBehaviour
         }
 
         var keyboard = Keyboard.current;
+        if (restored && keyboard != null && keyboard.rKey.wasPressedThisFrame)
+        {
+            ResetMissionSave();
+            var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            UnityEngine.SceneManagement.SceneManager.LoadScene(scene.buildIndex);
+            return;
+        }
         if (restored || keyboard == null || !keyboard.eKey.wasPressedThisFrame) return;
 
         if (canPickUp)
@@ -102,7 +109,7 @@ public class BeaconInteraction : MonoBehaviour
         {
             restored = true;
             SaveFlag(RestoredKey);
-            ShowMessage("Beacon restored!");
+            ShowMessage("Beacon restored!\nPress R to restart");
         }
         else
         {
