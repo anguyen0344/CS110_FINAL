@@ -646,6 +646,18 @@
         "test": "Open the tagged source, run the tests, build, and launch the new executable → Tests pass and Outpost is playable → All three tests passed, the build succeeded, and the player could move.",
         "link": "https://github.com/anguyen0344/CS110_FINAL/blob/main/docs/evidence/R22/r22-build-recovery.md",
         "done": true
+      },
+      "release": {
+        "result": "GitHub Releases provides the public Windows x64 v0.1.1 ZIP and instructions for running it.",
+        "test": "Download the release ZIP on another Windows PC, extract it, and run ExplorerBeacon.exe → The game opens and can be played → The downloaded build launched and played successfully.",
+        "link": "https://github.com/anguyen0344/CS110_FINAL/releases/tag/v0.1.1",
+        "done": true
+      },
+      "sales": {
+        "result": "The public page explains the controls, shows a gameplay screenshot, and has a visible Download for Windows button.",
+        "test": "Open the public page and click Download for Windows → The button opens the correct release → The published page showed the button and opened v0.1.1.",
+        "link": "",
+        "done": false
       }
     },
     "dailyDraft": {
