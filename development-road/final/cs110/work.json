@@ -612,10 +612,10 @@
     },
     "evidence": {
       "core": {
-        "result": "",
-        "test": "",
-        "link": "",
-        "done": false
+        "result": "The Windows build runs the full Outpost mission. The player can reveal and collect the Power Cell and restore the Beacon.",
+        "test": "Use WASD to approach the Beacon, press E, collect the Power Cell, and return and press E → The mission finishes → “Beacon restored!” appeared.",
+        "link": "https://github.com/anguyen0344/CS110_FINAL#grading-guide",
+        "done": true
       }
     },
     "dailyDraft": {
@@ -754,8 +754,8 @@
         "title": "Build and publish the game",
         "owner": "An Nguyen",
         "due": "2026-12-14T15:05",
-        "done": false,
-        "result": "",
+        "done": true,
+        "result": "Players can download the game through the link on the Page",
         "description": "I can repeat the build using documented steps and checks. The release has a version, run instructions, and recovery notes. The game can be downloaded and played from an instructor-approved platform.",
         "nodeId": "",
         "dependsOn": []
@@ -765,7 +765,7 @@
         "title": "Publish the product page and finish the evidence",
         "owner": "An Nguyen",
         "due": "2026-12-16T15:05",
-        "done": false,
+        "done": true,
         "result": "The Explorer Beacon product page is live on GitHub Pages and includes an interactive Power Cell demo. [https://anguyen0344.github.io/CS110_FINAL/]",
         "description": "The product page works on desktop and mobile and includes real screenshots, credits, and a working download link. The repository includes a run guide and an evidence map for all 11 requirements.",
         "nodeId": "",
@@ -1405,6 +1405,58 @@
             "result": "The Explorer Beacon product page is live on GitHub Pages and includes an interactive Power Cell demo. [https://anguyen0344.github.io/CS110_FINAL/]"
           }
         ]
+      },
+      {
+        "date": "2026-12-17",
+        "revision": 2,
+        "worked": "Today I finished the final checks for my CS110 project, Explorer Beacon. I rebuilt the Windows x64 game from the v0.1.1 source, ran all three EditMode tests, and confirmed that the rebuilt game opened the Outpost and let me move the player. I added a screenshot of the successful rebuild to the R22 report and updated the Grading Guide so the evidence is easy to find. I also checked the links for all 11 rubric items, including the public project page and the Windows download.",
+        "next": "My last step is to practice explaining the mission code and then submit the project.",
+        "blocker": "",
+        "evidence": "https://github.com/anguyen0344/CS110_FINAL/commit/4dafc18c02996e0cab5fa11cc28a000e223877e7",
+        "tasks": [
+          {
+            "title": "Build the first playable Unity prototype",
+            "due": "2026-11-19T15:05",
+            "done": true,
+            "result": "The Windows build opens the Outpost scene. The player can move, collect the Power Cell, and return to restore the Beacon."
+          },
+          {
+            "title": "Separate and document the game systems",
+            "due": "2026-11-27T15:05",
+            "done": true,
+            "result": "The README explains what PlayerMovement, PowerCellPickup, and BeaconInteraction each do and includes steps to test the mission."
+          },
+          {
+            "title": "Save and restore progress safely",
+            "due": "2026-12-01T15:05",
+            "done": true,
+            "result": "After restarting the Windows build, the Power Cell stayed collected. After completing the mission and restarting again, “Beacon restored!” appeared on startup."
+          },
+          {
+            "title": "Run automated tests and improve performance",
+            "due": "2026-12-04T15:05",
+            "done": true,
+            "result": "All 3 Edit Mode tests passed, with 0 failures. The tests confirmed that a player exactly at the distance limit can still interact."
+          },
+          {
+            "title": "Playtest, revise, and retest",
+            "due": "2026-12-09T15:05",
+            "done": true,
+            "result": "In the first playtest, the tester needed a verbal cue to press E. After I added the on-screen prompt, the tester pressed E without help and completed the mission."
+          },
+          {
+            "title": "Build and publish the game",
+            "due": "2026-12-14T15:05",
+            "done": true,
+            "result": "Players can download the game through the link on the Page"
+          },
+          {
+            "title": "Publish the product page and finish the evidence",
+            "due": "2026-12-16T15:05",
+            "done": true,
+            "result": "The Explorer Beacon product page is live on GitHub Pages and includes an interactive Power Cell demo. [https://anguyen0344.github.io/CS110_FINAL/]"
+          }
+        ]
       }
     ]
   },
@@ -1580,8 +1632,8 @@
         "title": "Build and publish the game",
         "owner": "An Nguyen",
         "due": "2026-12-14T15:05",
-        "done": false,
-        "result": "",
+        "done": true,
+        "result": "Players can download the game through the link on the Page",
         "description": "I can repeat the build using documented steps and checks. The release has a version, run instructions, and recovery notes. The game can be downloaded and played from an instructor-approved platform.",
         "nodeId": "",
         "dependsOn": []
@@ -1591,7 +1643,7 @@
         "title": "Publish the product page and finish the evidence",
         "owner": "An Nguyen",
         "due": "2026-12-16T15:05",
-        "done": false,
+        "done": true,
         "result": "The Explorer Beacon product page is live on GitHub Pages and includes an interactive Power Cell demo. [https://anguyen0344.github.io/CS110_FINAL/]",
         "description": "The product page works on desktop and mobile and includes real screenshots, credits, and a working download link. The repository includes a run guide and an evidence map for all 11 requirements.",
         "nodeId": "",
