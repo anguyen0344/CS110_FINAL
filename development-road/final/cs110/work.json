@@ -658,6 +658,24 @@
         "test": "Open the public page and click Download for Windows → The button opens the correct release → The published page showed the button and opened v0.1.1.",
         "link": "https://anguyen0344.github.io/CS110_FINAL/",
         "done": true
+      },
+      "secure": {
+        "result": "The game stores mission flags rather than personal data and handles missing or invalid save values.",
+        "test": "Start with missing save keys or an invalid completion value → The game opens in a safe state and remains playable → It opened without treating invalid data as a completed mission.",
+        "link": "https://github.com/anguyen0344/CS110_FINAL/blob/main/docs/evidence/R11/r11-data-handling.md",
+        "done": true
+      },
+      "profile": {
+        "result": "I profiled the Windows build at 1080p and 720p and verified that the rebuilt game launches at 720p by default.",
+        "test": "Compare both profiler captures and launch the rebuilt game → 720p reduces frame time and is used at startup → Median frame time dropped from 11.134 ms to 4.865 ms, and the rebuilt game launched at 720p.",
+        "link": "https://github.com/anguyen0344/CS110_FINAL/blob/main/docs/evidence/R12/r12-performance.md",
+        "done": true
+      },
+      "defense": {
+        "result": "The guide traces how BeaconInteraction.cs handles input, checks range, updates mission state, and saves progress. It also explains how to change and retest an interaction setting.",
+        "test": "Press E near the Beacon before picking up the cell, then return and press E after pickup → The first interaction reveals the cell; the final interaction restores the Beacon → Both actions occurred at the expected mission stages.",
+        "link": "https://github.com/anguyen0344/CS110_FINAL/blob/main/docs/evidence/R14/r14-architecture-guide.md",
+        "done": true
       }
     },
     "dailyDraft": {
