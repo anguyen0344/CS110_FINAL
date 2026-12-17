@@ -83,8 +83,8 @@
         {
           "id": "6f430471-5c85-4a20-b85c-58b684570b56",
           "kind": "box",
-          "x": 780.6930006930006,
-          "y": 169.3069993069993,
+          "x": 776.3031850652569,
+          "y": 170.18496243254802,
           "w": 150,
           "h": 70,
           "text": "Create a repeatable build, publish the playable game on an approved platform, and link it from the product page.",
