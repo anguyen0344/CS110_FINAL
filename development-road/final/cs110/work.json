@@ -616,6 +616,36 @@
         "test": "Use WASD to approach the Beacon, press E, collect the Power Cell, and return and press E → The mission finishes → “Beacon restored!” appeared.",
         "link": "https://github.com/anguyen0344/CS110_FINAL#grading-guide",
         "done": true
+      },
+      "save": {
+        "result": "The game restores mission progress and handles invalid save values.",
+        "test": "Finish the mission and reopen the game → The restored state persists → “Beacon restored!” remained. Load an invalid completion value → The mission remains playable → I could finish it normally.",
+        "link": "https://github.com/anguyen0344/CS110_FINAL/blob/main/docs/evidence/R02/r02-test-notes.md",
+        "done": true
+      },
+      "modular": {
+        "result": "Player movement, Beacon interactions, and range checks have separate responsibilities. I added replay without changing the movement script.",
+        "test": "Press R after restoring the Beacon → The mission restarts and WASD still works → The mission restarted and the player could still move.",
+        "link": "https://github.com/anguyen0344/CS110_FINAL/blob/main/docs/evidence/R14/r14-architecture-guide.md#r09--modular-architecture",
+        "done": true
+      },
+      "tests": {
+        "result": "Three EditMode tests cover distances below, at, and above the interaction limit.",
+        "test": "Run the range tests → Below and at the limit are in range; above it is out of range → The exact-limit test caught a bug, and all three tests passed after the fix.",
+        "link": "https://github.com/anguyen0344/CS110_FINAL/blob/main/docs/evidence/R10/r10-boundary-fixed.png",
+        "done": true
+      },
+      "external": {
+        "result": "I collected feedback from three external testers, added an interaction prompt, and added cover to hide the Power Cell from direct view.",
+        "test": "Have testers replay after the changes → They can interact and finish without being told what to do → Tester 1 completed it without help, and Tester 3 found the hidden cell and finished.",
+        "link": "https://github.com/anguyen0344/CS110_FINAL/blob/main/docs/evidence/R13/playtest-notes.md",
+        "done": true
+      },
+      "pipeline": {
+        "result": "I rebuilt the Windows x64 game from v0.1.1 source and documented the build, versioned ZIP, and rollback steps.",
+        "test": "Open the tagged source, run the tests, build, and launch the new executable → Tests pass and Outpost is playable → All three tests passed, the build succeeded, and the player could move.",
+        "link": "https://github.com/anguyen0344/CS110_FINAL/blob/main/docs/evidence/R22/r22-build-recovery.md",
+        "done": true
       }
     },
     "dailyDraft": {
