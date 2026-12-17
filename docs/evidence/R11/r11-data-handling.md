@@ -25,4 +25,4 @@ is `1`. Missing values default to `0`, and unexpected values like
 
 PlayerPrefs can be edited locally, so this save system uses it only
 for three mission flags. It does not store names, email addresses,
-passwords, or other private player data.v
+passwords, or other private player data.

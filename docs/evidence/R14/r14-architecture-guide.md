@@ -35,6 +35,7 @@ of both objects.
 - To change mission instructions, edit the text passed to
   `ShowMessage()` in `BeaconInteraction.cs`. Play through the
   mission and check that each message appears at the right step.
+  
   ## R09 — Modular Architecture
 
 ```mermaid
