@@ -610,7 +610,14 @@
       "personal": "I am working solo, so I will build the scene, write and test the code, keep evidence, and prepare the release. My first build task is to create the new Unity project and check that the Outpost scene runs.",
       "questions": "I still need to confirm which release platform my instructor accepts. I will test correct and incorrect puzzle inputs, check that progress is restored after reopening the game, and verify that an invalid save file does not crash the game."
     },
-    "evidence": {},
+    "evidence": {
+      "core": {
+        "result": "",
+        "test": "",
+        "link": "",
+        "done": false
+      }
+    },
     "dailyDraft": {
       "meeting": "CS110-2026-12-17",
       "worked": "Today I finished the final checks for my CS110 project, Explorer Beacon. I rebuilt the Windows x64 game from the v0.1.1 source, ran all three EditMode tests, and confirmed that the rebuilt game opened the Outpost and let me move the player. I added a screenshot of the successful rebuild to the R22 report and updated the Grading Guide so the evidence is easy to find. I also checked the links for all 11 rubric items, including the public project page and the Windows download.",
