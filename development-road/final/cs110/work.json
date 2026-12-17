@@ -657,7 +657,7 @@
         "result": "The public page explains the controls, shows a gameplay screenshot, and has a visible Download for Windows button.",
         "test": "Open the public page and click Download for Windows → The button opens the correct release → The published page showed the button and opened v0.1.1.",
         "link": "https://anguyen0344.github.io/CS110_FINAL/",
-        "done": false
+        "done": true
       }
     },
     "dailyDraft": {
