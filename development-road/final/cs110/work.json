@@ -398,6 +398,16 @@
             "edges": [],
             "strokes": []
           }
+        },
+        {
+          "id": "39f72f5c-0966-439e-8d72-983d936345ca",
+          "name": "Board 4",
+          "color": "#ef9d9f",
+          "board": {
+            "nodes": [],
+            "edges": [],
+            "strokes": []
+          }
         }
       ]
     },
