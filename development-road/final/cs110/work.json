@@ -404,8 +404,102 @@
           "name": "Board 4",
           "color": "#ef9d9f",
           "board": {
-            "nodes": [],
-            "edges": [],
+            "nodes": [
+              {
+                "id": "63af65ee-ac64-470a-8315-926841e7728c",
+                "kind": "text",
+                "x": 386.3037752414399,
+                "y": 26.06453028972784,
+                "w": 150,
+                "h": 70,
+                "text": "Final Submission",
+                "owner": "",
+                "due": "",
+                "description": ""
+              },
+              {
+                "id": "076bcf4b-9512-450b-9137-158e800ed63e",
+                "kind": "text",
+                "x": 707.6382791922739,
+                "y": 206.92493415276562,
+                "w": 150,
+                "h": 70,
+                "text": "Check 11 requirements",
+                "owner": "",
+                "due": "",
+                "description": ""
+              },
+              {
+                "id": "1cc6b9e3-45f6-410a-8f79-9e49761fda41",
+                "kind": "text",
+                "x": 791.0447761194031,
+                "y": 357.93459174714667,
+                "w": 150,
+                "h": 70,
+                "text": "Rebuild the source",
+                "owner": "",
+                "due": "",
+                "description": ""
+              },
+              {
+                "id": "8592e23a-c344-435c-ad99-3beb23dad416",
+                "kind": "text",
+                "x": 545.2151009657595,
+                "y": 415,
+                "w": 150,
+                "h": 70,
+                "text": "add evidences and grading guide",
+                "owner": "",
+                "due": "",
+                "description": ""
+              },
+              {
+                "id": "dcbe99e3-d886-43c0-822c-0c904755a3fb",
+                "kind": "text",
+                "x": 424.0561896400352,
+                "y": 293.8432835820896,
+                "w": 150,
+                "h": 70,
+                "text": "Practice explanation",
+                "owner": "",
+                "due": "",
+                "description": ""
+              },
+              {
+                "id": "ad93289f-661d-4d42-b639-e0224ee46827",
+                "kind": "text",
+                "x": 261.63301141352065,
+                "y": 257.8467954345918,
+                "w": 150,
+                "h": 70,
+                "text": "Submit and confirm",
+                "owner": "",
+                "due": "",
+                "description": ""
+              }
+            ],
+            "edges": [
+              {
+                "from": "63af65ee-ac64-470a-8315-926841e7728c",
+                "to": "076bcf4b-9512-450b-9137-158e800ed63e"
+              },
+              {
+                "from": "076bcf4b-9512-450b-9137-158e800ed63e",
+                "to": "1cc6b9e3-45f6-410a-8f79-9e49761fda41"
+              },
+              {
+                "from": "1cc6b9e3-45f6-410a-8f79-9e49761fda41",
+                "to": "8592e23a-c344-435c-ad99-3beb23dad416"
+              },
+              {
+                "from": "8592e23a-c344-435c-ad99-3beb23dad416",
+                "to": "dcbe99e3-d886-43c0-822c-0c904755a3fb"
+              },
+              {
+                "from": "dcbe99e3-d886-43c0-822c-0c904755a3fb",
+                "to": "ad93289f-661d-4d42-b639-e0224ee46827"
+              }
+            ],
             "strokes": []
           }
         }
@@ -420,11 +514,11 @@
     },
     "evidence": {},
     "dailyDraft": {
-      "meeting": "CS110-2026-12-15",
-      "worked": "This night I finished everything",
-      "next": "I will check and be ready tomorrow",
+      "meeting": "CS110-2026-12-17",
+      "worked": "Today I finished the final checks for my CS110 project, Explorer Beacon. I rebuilt the Windows x64 game from the v0.1.1 source, ran all three EditMode tests, and confirmed that the rebuilt game opened the Outpost and let me move the player. I added a screenshot of the successful rebuild to the R22 report and updated the Grading Guide so the evidence is easy to find. I also checked the links for all 11 rubric items, including the public project page and the Windows download.",
+      "next": "My last step is to practice explaining the mission code and then submit the project.",
       "blocker": "",
-      "evidence": ""
+      "evidence": "https://github.com/anguyen0344/CS110_FINAL/commit/4dafc18c02996e0cab5fa11cc28a000e223877e7"
     },
     "requirements": [
       {
@@ -1110,6 +1204,58 @@
         "next": "I will check and be ready tomorrow",
         "blocker": "",
         "evidence": "",
+        "tasks": [
+          {
+            "title": "Build the first playable Unity prototype",
+            "due": "2026-11-19T15:05",
+            "done": true,
+            "result": "The Windows build opens the Outpost scene. The player can move, collect the Power Cell, and return to restore the Beacon."
+          },
+          {
+            "title": "Separate and document the game systems",
+            "due": "2026-11-27T15:05",
+            "done": true,
+            "result": "The README explains what PlayerMovement, PowerCellPickup, and BeaconInteraction each do and includes steps to test the mission."
+          },
+          {
+            "title": "Save and restore progress safely",
+            "due": "2026-12-01T15:05",
+            "done": true,
+            "result": "After restarting the Windows build, the Power Cell stayed collected. After completing the mission and restarting again, “Beacon restored!” appeared on startup."
+          },
+          {
+            "title": "Run automated tests and improve performance",
+            "due": "2026-12-04T15:05",
+            "done": true,
+            "result": "All 3 Edit Mode tests passed, with 0 failures. The tests confirmed that a player exactly at the distance limit can still interact."
+          },
+          {
+            "title": "Playtest, revise, and retest",
+            "due": "2026-12-09T15:05",
+            "done": true,
+            "result": "In the first playtest, the tester needed a verbal cue to press E. After I added the on-screen prompt, the tester pressed E without help and completed the mission."
+          },
+          {
+            "title": "Build and publish the game",
+            "due": "2026-12-14T15:05",
+            "done": false,
+            "result": ""
+          },
+          {
+            "title": "Publish the product page and finish the evidence",
+            "due": "2026-12-16T15:05",
+            "done": false,
+            "result": "The Explorer Beacon product page is live on GitHub Pages and includes an interactive Power Cell demo. [https://anguyen0344.github.io/CS110_FINAL/]"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-17",
+        "revision": 1,
+        "worked": "Today I finished the final checks for my CS110 project, Explorer Beacon. I rebuilt the Windows x64 game from the v0.1.1 source, ran all three EditMode tests, and confirmed that the rebuilt game opened the Outpost and let me move the player. I added a screenshot of the successful rebuild to the R22 report and updated the Grading Guide so the evidence is easy to find. I also checked the links for all 11 rubric items, including the public project page and the Windows download.",
+        "next": "My last step is to practice explaining the mission code and then submit the project.",
+        "blocker": "",
+        "evidence": "https://github.com/anguyen0344/CS110_FINAL/commit/4dafc18c02996e0cab5fa11cc28a000e223877e7",
         "tasks": [
           {
             "title": "Build the first playable Unity prototype",
