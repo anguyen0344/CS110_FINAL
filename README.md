@@ -1,38 +1,100 @@
-# CS110_FINAL
-CS110 Final Project - An Nguyen
-Development environment check: Unity 6, C#, Visual Studio Code, Git and GitHub.
-## Explorer Beacon — Game Systems
+# Explorer Beacon — Restore the Outpost
+
+**An Nguyen | CS110 Final Project | Unity 6 and C#**
+
+Explorer Beacon is a short 3D exploration game. Your goal is to find the
+missing Power Cell and bring it back to the Beacon to restore the outpost.
+The game saves mission progress locally, and you can replay the mission
+after completing it.
+
+## Download and play
+
+- [Project website](https://anguyen0344.github.io/CS110_FINAL/)
+- [Windows x64 release — v0.1.1](https://github.com/anguyen0344/CS110_FINAL/releases/tag/v0.1.1)
+
+1. On the release page, open **Assets** and download
+   `ExplorerBeacon-v0.1.1-Windows-x64.zip`.
+2. Extract the full ZIP to a new folder.
+3. Open `ExplorerBeacon.exe` from the extracted folder.
+
+## Grading Guide
+
+The links below point to the evidence for each requirement. Start with
+the Windows release to play the game, or open the evidence for a specific item.
+
+| Requirement | What to look for | Evidence |
+| --- | --- | --- |
+| **R01** | Working Unity source and Windows build, authored mission logic, automated tests, and instructions for running the project. | [Unity project](ExplorerBeacon/) · [Windows release](https://github.com/anguyen0344/CS110_FINAL/releases/tag/v0.1.1) · [Game systems](#game-systems) · [Test results](docs/evidence/R10/) · [Run guide](#download-and-play) |
+| **R02** | Project screenshots documenting the game and its progress. | [R02 screenshots](docs/evidence/R02/) |
+| **R10** | Three Unity EditMode tests for `MissionRange.IsInRange`: below, at, and above the interaction range limit. All three passed. | [R10 evidence](docs/evidence/R10/) |
+| **R09** | Player movement, mission logic, and range checking have separate responsibilities. The replay feature was added to `BeaconInteraction.cs` without changing `PlayerMovement.cs`. | [Game systems](#game-systems) · [Module diagram and change example](docs/evidence/R14/r14-architecture-guide.md#r09--modular-architecture) |
+| **R11** | Documents how the game handles saved mission data, including what happens when save keys are missing. | [Data handling report](docs/evidence/R11/r11-data-handling.md) · [Missing save keys screenshot](docs/evidence/R11/r11-missing-save-keys.png) |
+| **R12** | Unity Profiler captures and notes comparing Windows build performance across the recorded settings. | [R12 performance evidence](docs/evidence/R12/) |
+| **R13** | Playtest feedback, the changes made in response, and what happened during retesting. | [R13 playtest evidence](docs/evidence/R13/) |
+| **R14** | Architecture guide explaining the game systems and their responsibilities. | [R14 architecture evidence](docs/evidence/R14/) |
+| **R19** | Published GitHub Release with the playable Windows x64 ZIP under **Assets**. Version `v0.1.1` adds the option to replay the mission. | [GitHub Release v0.1.1](https://github.com/anguyen0344/CS110_FINAL/releases/tag/v0.1.1) |
+| **R20** | GitHub Pages site with game instructions, an interactive mission preview, and a link to the Windows release. | [Project website](https://anguyen0344.github.io/CS110_FINAL/) |
+| **R22** | Windows build verification and recovery steps, including launching the game from a freshly extracted ZIP. | [Build and recovery report](docs/evidence/R22/r22-build-recovery.md) · [EditMode results](docs/evidence/R22/r22-editmode-tests.png) · [Windows build screenshot](docs/evidence/R22/r22-windows-build.png) |
+
+## Controls and mission walkthrough
+
+| Key | Action |
+| --- | --- |
+| **W, A, S, D** | Move |
+| **E** | Interact with the Beacon or pick up the Power Cell when nearby |
+| **R** | Restart the mission after restoring the Beacon |
+
+1. Move toward the **red Beacon**. The opening instructions disappear after
+   you start moving.
+2. When **Press E to interact** appears, press **E** to read the clue and
+   reveal the **purple Power Cell**.
+   3. Find the Power Cell and press **E** near it to pick it up.
+4. Return to the Beacon and press **E**. The game displays
+   **Beacon restored!**
+5. Press **R** to start the mission again.
+
+## Save and replay
+
+Explorer Beacon saves mission progress on the current device using
+Unity `PlayerPrefs`. Closing the game does not reset the mission.
+
+- **After picking up the Power Cell:** Close and reopen the game.
+  The Power Cell should stay collected, and you should still be able to
+  return it to the Beacon.
+- **After restoring the Beacon:** Close and reopen the game.
+  The **Beacon restored!** message should appear on startup.
+- **To replay in v0.1.1:** Press **R** after restoring the Beacon.
+  The Outpost reloads, the opening instructions return, and the Power Cell
+  stays hidden until you interact with the Beacon again.
+
+## Open and test the Unity project
+
+The development environment is **Unity 6 (`6000.6.10f1`), C#,
+Visual Studio Code, Git, and GitHub**.
+
+1. Clone this repository and open the `ExplorerBeacon` folder in Unity Hub.
+2. Open the **Outpost** scene.
+3. To start with a clean mission in the Editor, exit Play Mode, select
+   **Beacon**, and choose **Reset Outpost Mission Save** from the
+   **Beacon Interaction** component menu.
+4. Enter Play Mode and follow the mission walkthrough above.
+5. To run the range tests, open Unity's **Test Runner**, select
+   **EditMode**, and run all tests. The three cases cover distances below,
+   equal to, and above the interaction limit.
+
+## Game systems
 
 | Script | Responsibility |
 | --- | --- |
-| `PlayerMovement.cs` | Reads WASD and moves the player. |
-| `BeaconInteraction.cs` | Controls the mission: shows the opening instructions and nearby prompts, reveals the Power Cell, handles pickup and Beacon restoration, and saves mission progress. |
+| `PlayerMovement.cs` | Reads WASD input and moves the player. |
+| `BeaconInteraction.cs` | Shows mission instructions and nearby prompts, reveals the Power Cell, handles pickup and Beacon restoration, and saves or resets progress. |
+| `MissionRange.cs` | Checks whether the player is close enough to interact. |
 
-### How to test the mission
+## Playtest and revision
 
-1. Open the `Outpost` scene. Outside Play Mode, select `Beacon` and choose **Reset Outpost Mission Save** from the **Beacon Interaction** component menu.
-2. Enter Play Mode. The opening instructions should appear, and the Power Cell should be hidden.
-3. Move with WASD. The opening instructions should disappear. Approach the Beacon and look for **Press E to interact**.
-4. Press E near the Beacon. The clue should appear and the Power Cell should become visible.
-5. Approach the Power Cell and press E. The Power Cell should disappear, and the game should tell you to return to the Beacon.
-6. Return to the Beacon and press E. The game should display **Beacon restored!**
-### Save and Restore Progress
-
-Explorer Beacon uses Unity `PlayerPrefs` to save two parts of the mission on the current device: whether the player collected the Power Cell and whether the player restored the Beacon.
-
-| Test in Unity Editor | Result |
-| --- | --- |
-| Pick up the Power Cell, stop Play Mode, then play again. | The Power Cell stays hidden. “Beacon restored!” does not appear yet. |
-| Return to the Beacon, press E, stop Play Mode, then play again. | “Beacon restored!” appears when the scene starts. |
-| Outside Play Mode, select `Beacon` and choose **Reset Outpost Mission Save** from the **Beacon Interaction** component menu. Then play again. | The Power Cell appears again, and the restored message is hidden. |
-
-These checks were performed in the Unity Editor. Verified in the standalone Windows build: the Power Cell stayed collected after restarting, and “Beacon restored!” appeared on startup after completing the mission.
-### R13 – Playtest, Revise, and Retest
-
-**First playtest:** A classmate reached the Beacon and asked what to do next. After I told them to press E, they read the clue, collected the Power Cell, and returned to the Beacon. They pressed E again and saw “Beacon restored!”
-
-**Change made:** Added a “Press E to interact” prompt that appears when the player approaches the Beacon.
-
-**Retest result:** The tester saw the prompt, pressed E without a verbal cue, and completed the mission.
-
-### R10: All 3 Unity Edit Mode tests passed for MissionRange.IsInRange, covering distances below, equal to, and above the interaction limit.
+During the first playtest, a classmate reached the Beacon but asked what
+to do next. I added a **Press E to interact** prompt near the Beacon.
+In the retest, the player used the prompt and completed the mission
+without a verbal cue. Later feedback suggested hiding the Power Cell
+behind a cover, so I added one to make finding it part of the mission.
+See the [R13 playtest evidence](docs/evidence/R13/) for the details.

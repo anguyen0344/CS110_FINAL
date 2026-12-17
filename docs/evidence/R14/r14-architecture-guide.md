@@ -35,3 +35,17 @@ of both objects.
 - To change mission instructions, edit the text passed to
   `ShowMessage()` in `BeaconInteraction.cs`. Play through the
   mission and check that each message appears at the right step.
+  ## R09 — Modular Architecture
+
+```mermaid
+flowchart TD
+    Input["Keyboard input"] --> Move["PlayerMovement — moves the player with WASD"]
+    Input --> Mission["BeaconInteraction — handles interactions and mission state"]
+    Mission --> Range["MissionRange — checks interaction distances"]
+    Mission --> Save["PlayerPrefs — stores mission progress"]
+    Mission --> UI["Mission UI — shows prompts and progress"]
+```
+
+In v0.1.1, I added the R key to restart a completed mission. The
+change was made in `BeaconInteraction.cs` and reused the existing
+save-reset method. `PlayerMovement.cs` did not need to change.
